@@ -1,0 +1,43 @@
+:root{--bg:#dde6ef;--shell:#1d3557;--shell2:#14263f;--trim:#ff7a1a;--lcd:#b9dcc7;--ink:#16323a;--txt:#e9f1fa;--mute:#8fa7c4;--bar:#0c1727;
+box-sizing:border-box;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a121d;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0a121d;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);background:var(--bg)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));background:var(--bg);display:flex;justify-content:center;align-items:center;padding:8px;font-family:'Press Start 2P',ui-monospace,Menlo,monospace;color:var(--txt);touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;overscroll-behavior:none}
+.dev{width:fit-content;max-width:100%;background:linear-gradient(160deg,var(--shell),var(--shell2));border-radius:24px 24px 34px 34px;padding:12px 8px;border-bottom:8px solid var(--trim);box-shadow:0 8px 0 rgba(0,0,0,.25)}
+.top{display:flex;justify-content:space-between;align-items:center;margin:0 4px 8px;font-size:10px}
+.top span{color:var(--trim)}.top small{font-size:7px;color:var(--mute)}
+.lcd{background:var(--lcd);border:3px solid var(--bar);border-radius:10px;overflow:hidden;line-height:0}
+canvas{display:block;image-rendering:pixelated}
+.info{background:var(--lcd);border:3px solid var(--bar);border-radius:10px;color:var(--ink);padding:6px 8px;margin-top:6px;min-height:72px}
+.stage{font-size:8px}
+#msg{font-size:8px;line-height:1.6;margin-top:5px;min-height:26px}
+#arena[hidden],#msg[hidden]{display:none}
+.bar{position:relative;height:18px;border:3px solid var(--ink);margin:6px 0}
+#zone{position:absolute;top:0;bottom:0;background:var(--ink);opacity:.35}
+#mk{position:absolute;top:-3px;bottom:-3px;width:6px;background:var(--ink)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;margin:10px 2px}
+.stats div{font-size:8px;color:var(--mute)}
+.stats i{display:block;height:8px;margin-top:4px;background:var(--bar);border-radius:2px;overflow:hidden}
+.stats b{display:block;height:100%;background:var(--trim);width:50%;transition:width .3s}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+button{font:inherit;font-size:10px;min-height:46px;border:0;border-radius:23px;background:var(--bar);color:var(--txt);cursor:pointer;border-bottom:4px solid #000;padding:0 6px}
+button:active{transform:translateY(2px);border-bottom-width:2px}
+button:focus-visible{outline:3px solid var(--trim);outline-offset:2px}
+button:disabled{opacity:.45}
+#fire,#again{width:100%;background:var(--ink);color:var(--lcd);min-height:40px}
+#again{margin-top:6px}
+.foot{display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between;margin-top:10px}
+.foot button{min-height:40px;font-size:8px;background:transparent;border:1px solid var(--mute);color:var(--mute);border-radius:6px}
+.land{display:grid;grid-template-columns:auto 150px;grid-template-areas:"lcd top" "lcd info" "lcd stats" "lcd foot" "btns btns";column-gap:8px;padding:6px;border-radius:18px 18px 24px 24px;border-bottom-width:4px}
+.land .top{grid-area:top;margin:0 2px 4px;font-size:9px}
+.land .lcd{grid-area:lcd}
+.land .info{grid-area:info;margin:0;min-height:0}
+.land .stats{grid-area:stats;grid-template-columns:1fr;gap:5px;margin:6px 0}
+.land .stats div{display:flex;align-items:center;gap:6px}
+.land .stats i{flex:1;margin:0}
+.land .foot{grid-area:foot;margin:0}
+.land .foot button{flex:1 1 60px;min-height:30px}
+.land .btns{grid-area:btns;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:6px}
+.land .btns button{min-height:36px;font-size:9px}

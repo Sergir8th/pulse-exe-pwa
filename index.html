@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#1d3557">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Pulse.EXE">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
+<title>Pulse.EXE Mobile</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main class="dev">
+  <div class="top"><span>Pulse.EXE</span><small id="age">age 0m</small></div>
+  <div class="lcd"><canvas id="cv" width="160" height="144" aria-label="Your pet program in its cyber room"></canvas></div>
+  <div class="info">
+    <div class="stage" id="stg">Data egg</div>
+    <div id="msg" aria-live="polite"></div>
+    <button id="again" hidden>Hatch a new egg</button>
+    <div id="arena" hidden><div class="bar"><i id="zone"></i><b id="mk"></b></div><button id="fire">Fire buster (3)</button></div>
+  </div>
+  <div class="stats">
+    <div>Data<i><b id="b-full"></b></i></div>
+    <div>Mood<i><b id="b-mood"></b></i></div>
+    <div>Power<i><b id="b-pow"></b></i></div>
+    <div>Bond<i><b id="b-bond"></b></i></div>
+  </div>
+  <div class="btns">
+    <button id="feed">Feed chip</button>
+    <button id="jack">Jack in</button>
+    <button id="clean">Clear bugs</button>
+    <button id="lights">Lights off</button>
+  </div>
+  <div class="foot"><button id="ff">+30 min</button><button id="retire" hidden>Retire</button><button id="rst">Reset</button></div>
+</main>
+<script src="js/config.js"></script>
+<script src="js/state.js"></script>
+<script src="js/game.js"></script>
+<script src="js/draw.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
